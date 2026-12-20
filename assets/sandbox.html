@@ -1,0 +1,32 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval'; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Python · BigBa Labs</title>
+<script>
+// Only attached with sandbox="allow-scripts". Every run starts with an empty, short-lived worker.
+let current, timer;
+function clear() {
+  clearTimeout(timer);
+  current?.terminate();
+  current = null;
+}
+function send(id, payload){
+  clear();
+  parent.postMessage({id, payload},"*");
+}
+addEventListener("message", event=>{
+  if(event.source!==parent || window===parent || !event.data) return;
+  const {id,code,source}=event.data;
+  clear();
+  if(typeof code!=="string")return;
+  try {
+    const url=URL.createObjectURL(new Blob([source],{type:"text/javascript"}));
+    const worker=current=new Worker(url);
+    URL.revokeObjectURL(url);
+    timer=setTimeout(()=>send(id,{error:"Timeout"}),4500);
+    worker.onmessage=({data})=>{if(current===worker)send(id,data)};
+    worker.onerror=()=>{if(current===worker)send(id,{error:"RuntimeError"})};
+    worker.postMessage(code);
+  }catch{send(id,{error:"RuntimeError"})}
+});
+</script>

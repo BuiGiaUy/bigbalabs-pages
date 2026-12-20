@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f9f6">
+  <meta name="description" content="Tự tính thời gian học với Python. Mở ngay trên trình duyệt, sửa vài con số, chạy và kiểm tra kết quả. Không cần cài phần mềm.">
+  <title>Ngày 01 · Tự tính giờ học bằng Python | BigBa Labs</title>
+  <link rel="icon" href="../assets/bigba.svg">
+  <link rel="stylesheet" href="../assets/lab.css">
+  <script defer src="../assets/editor.js"></script>
+  <script defer src="./lesson.js"></script>
+</head>
+<body>
+<header class="sitehead"><div class="container bar">
+  <a class="brand" href="../"><img src="../assets/bigba.svg" alt="" width="34" height="34">BigBa Labs</a>
+  <nav aria-label="Điều hướng"><a href="../#lo-trinh"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18 3 21V6l6-3 6 3 6-3v15l-6 3-6-3Zm0 0V3m6 3v15"/></svg>Lộ trình</a>
+    <a class="outlined" href="./ngay-01-thuc-hanh.zip" download><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg><span>Tải bản offline</span></a>
+  </nav>
+</div></header>
+<main class="container">
+  <section class="hero">
+    <div><p class="label"><span>Ngày 01 / 100</span><span>Nhập môn lập trình</span></p>
+      <h1>Kịp xem hết bài không?</h1>
+      <p class="lead">Bạn còn 30 phút trước khi ra ngoài. Dùng Python để tính xem bạn có kịp học xong, rồi thử với lịch của mình.</p>
+    </div>
+    <img src="../assets/player.svg" alt="" width="380" height="168">
+  </section>
+  <noscript><p>Hãy bật JavaScript để gõ và chạy Python trên thiết bị này.</p></noscript>
+  <div class="stepbar">
+    <div role="tablist" class="steps" aria-label="Bốn bước thực hành">
+      <button id="tab0" role="tab" aria-controls="lab" aria-selected="true" tabindex="0"><span class="num">1</span><span>Chạy ngay</span></button>
+      <button id="tab1" role="tab" aria-controls="lab" aria-selected="false" tabindex="-1"><span class="num">2</span><span>Tự gõ</span></button>
+      <button id="tab2" role="tab" aria-controls="lab" aria-selected="false" tabindex="-1"><span class="num">3</span><span>Thử tua</span></button>
+      <button id="tab3" role="tab" aria-controls="lab" aria-selected="false" tabindex="-1"><span class="num">4</span><span>Lịch của tôi</span></button>
+    </div>
+    <div class="meter" aria-live="polite"><span id="progress">0/4 bước</span><progress id="bar" max="4" value="0"></progress></div>
+  </div>
+  <div id="lab" role="tabpanel" aria-labelledby="tab0">
+    <div class="brief"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12a10 10 0 1 1-10-10m5 10a5 5 0 1 1-5-5m0 5L22 2m-5 1v4h4"/></svg><p id="task">Bấm <strong>Chạy</strong> để xem kết quả. Thử đổi tốc độ ở dòng 3 từ <code>1.5</code> thành <code>1</code> rồi chạy lại.</p></div>
+    <section class="split" aria-label="Thực hành">
+      <div class="panel input">
+        <div class="panelhead"><h2><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5m-4-14-3 18"/></svg><span id="filename">gio_hoc.py</span></h2>
+          <button id="reset" class="mini" title="Đưa mã của bước này về mẫu"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 .8 6"/></svg>Khôi phục mẫu</button>
+        </div>
+        <div id="editor"><textarea id="fallback" aria-label="Mã Python" autocapitalize="off" spellcheck="false"></textarea></div>
+        <div class="foot">
+          <button class="primary" id="run" disabled><svg class="icon initial" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16l14-8z"/></svg><svg class="icon live" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5h14v14H5z"/></svg><span>Chạy</span></button>
+          <span class="shortcut">Ctrl + Enter</span>
+          <button class="mini" id="save"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Tải mã .py</button>
+        </div>
+      </div>
+      <div class="panel result">
+        <div class="panelhead"><h2><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 5 7 7-7 7m9-1h8"/></svg>Kết quả</h2><span class="state" id="status">Sẵn sàng</span></div>
+        <div id="screen" role="status" aria-live="polite" aria-atomic="true">
+          <div id="empty">
+            <svg class="empty-icon" viewBox="0 0 92 68" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+             <rect x="19" y="13" width="56" height="43" rx="7" fill="#e0f1e9"/>
+             <path d="M20 24h54M26 19h1m5 0h1m-1 13 6 6-6 6m12 1h11M6 32h4M12 14l-4-4M80 9l4-4M82 46h5"/>
+             <path d="M70 37q1 11 11 12-10 1-11 12-1-11-11-12 10-1 11-12Z" fill="#ffdd8f"/>
+            </svg>
+            <strong id="emptyTitle">Chờ lần chạy đầu tiên</strong>
+            <span id="emptyText">Bấm Chạy để xem Python trả lời.</span>
+          </div>
+          <pre id="out" hidden></pre><div id="response" hidden></div>
+        </div>
+        <div class="foot"><button id="next" class="next"><span>Bước tiếp theo</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div>
+      </div>
+    </section>
+    <div class="notes">
+      <details id="explain"><summary><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21h6M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9H9Z"/></svg><span>Gợi ý và cách tự kiểm</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div id="tip"></div></details>
+      <details><summary><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6C8 3 5 3 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4C19 3 16 3 12 6Zm0 0v15"/></svg><span>Hướng dẫn cho lần đầu học Python</span><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+       <div><p>Chạm vào số trong ô mã rồi sửa như khi soạn tin nhắn. Dùng dấu chấm cho số thập phân, chẳng hạn <code>1.5</code>. Bấm <strong>Chạy</strong> để Python đọc lại từ dòng đầu.</p>
+       <p><code>=</code> đặt tên cho một giá trị. <code>*</code> là nhân, <code>/</code> là chia. Phép tính trong ngoặc được làm trước. <code>print()</code> đưa kết quả ra màn hình.</p>
+       <p>Mỗi bước lưu bản nháp riêng trong trình duyệt này. Để giữ một bản trên máy, bấm <strong>Tải mã .py</strong>. Bạn cũng có thể tải bản offline, giải nén rồi mở <code>chay-ngay.html</code> trên máy tính.</p></div>
+      </details>
+    </div>
+  </div>
+  <footer><span id="storage"><svg class="icon " viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18H5a4 4 0 1 1 .5-8 6.5 6.5 0 0 1 12.6-1A5 5 0 0 1 19 19h-1m-10-3 3 3 5-6"/></svg>Lưu trên trình duyệt này</span><a href="../">BigBa Labs · 100 ngày CNTT</a></footer>
+</main>
+<dialog id="resetBox" aria-labelledby="resetHeading">
+ <form method="dialog"><h2 id="resetHeading">Khôi phục mẫu?</h2><p>Phần bạn đã sửa ở bước này sẽ được thay bằng mã ban đầu. Các bước khác vẫn được giữ nguyên.</p>
+ <div><button class="outlined" value="cancel" autofocus>Giữ mã của tôi</button><button value="restore" class="primary">Khôi phục mẫu</button></div></form>
+</dialog>
+</body></html>

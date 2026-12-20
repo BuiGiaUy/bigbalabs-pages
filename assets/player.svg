@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="168" viewBox="0 0 380 168" fill="none" stroke="#142f2b" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" stroke="none" fill="#7aa598"/></pattern>
+<path id="shine" d="M0 -12Q1 -1 10 0Q1 1 0 12Q-1 1 -10 0Q-1 -1 0 -12Z"/></defs>
+<ellipse cx="180" cy="153" rx="144" ry="6" stroke="none" fill="#d6e7de"/>
+<circle cx="263" cy="84" r="71" fill="#d6efdc" stroke="none"/>
+<circle cx="95" cy="94" r="58" fill="url(#dots)" stroke="none"/>
+<g transform="rotate(-5 162 88)">
+<rect x="75" y="26" width="196" height="116" rx="13" fill="#143d34"/>
+<rect x="69" y="19" width="196" height="116" rx="13" fill="#fdfefa"/>
+<rect x="79" y="29" width="176" height="77" rx="6" fill="#80d9b5"/>
+<path d="M82 94 145 31M105 102l70-70M177 103l70-70" stroke="#a9e9c9" stroke-width="4"/>
+<circle cx="157" cy="67" r="25" fill="#fffdf6"/>
+<path d="M151 55v24l18-12z" fill="#164639"/>
+<path d="M84 120h139" stroke="#CBDDD4" stroke-width="5"/><path d="M84 120h51" stroke-width="5" stroke="#19674e"/>
+<circle cx="135" cy="120" r="5.5" fill="#ffcb6c"/>
+</g>
+<g transform="rotate(9 270 92)">
+<path d="M258 52V33h20v19" fill="#ffc661"/><rect x="251" y="27" width="34" height="12" rx="4" fill="#ffd879"/>
+<path d="m296 58 8-11 12 11-10 9" fill="#18634d"/>
+<circle cx="270" cy="102" r="52" fill="#1b4a40"/>
+<circle cx="267" cy="99" r="52" fill="#ffca6c"/>
+<circle cx="267" cy="99" r="41" fill="#fffdf7"/>
+<path d="M267 66v5m33 28h-5m-28 33v-5m-33-28h5M267 79v20l17 9" stroke-width="4"/>
+<circle cx="267" cy="99" r="4" fill="#143b33"/></g>
+<g transform="translate(36 50)"><use href="#shine" fill="#ffd879"/></g>
+<path d="m312 27 5-12m5 20 14-9m-8 19 13-2M38 115H20m14 10H9" stroke="#1c7359" stroke-width="3.4"/>
+<g transform="translate(348 118) scale(.78)"><use href="#shine" fill="#9edcbb"/></g>
+<g transform="translate(125 12) scale(.55)"><use href="#shine" fill="#ffd879"/></g></svg>
